@@ -113,7 +113,7 @@
 
   /* ---------- cute chirps (Web Audio, after a tap) ---------- */
   let actx = null;
-  function chirp(notes, vol) {
+  function chirp(notes, vol, gap) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
@@ -128,14 +128,18 @@
         g.gain.exponentialRampToValueAtTime(0.0001, t + d);
         o.connect(g).connect(actx.destination);
         o.start(t); o.stop(t + d + 0.02);
-        t += d * 0.85;
+        t += d * (gap || 0.85);
       });
     } catch (e) {}
   }
   const SND = {
     hello: [[660, 990, .09], [990, 1320, .09], [880, 1760, .14]],
     bye:   [[1320, 990, .09], [990, 660, .09], [700, 420, .16]],
-    blip:  [[1200, 1600, .06]]
+    blip:  [[1200, 1600, .06]],
+    tap:   [[900, 1300, .05]],
+    ayyo:  [[900, 1300, .12], [1300, 420, .55]],
+    thump: [[170, 55, .22]],
+    giggle:[[1500, 1900, .07], [1350, 1750, .07], [1500, 1900, .07], [1250, 1650, .07], [1400, 1800, .07], [1150, 1550, .09]]
   };
 
   /* ---------- reading aloud (cute female voice) ---------- */
@@ -222,12 +226,114 @@
     }, 400);
   }
 
-  peek.addEventListener('click', () => {
-    peek.classList.remove('boing'); void peek.offsetWidth; peek.classList.add('boing');
-    bot.classList.add('happy'); setTimeout(() => bot.classList.remove('happy'), 900);
-    if (!synth) { chirp(SND.hello); return; }
+  // Listen / Stop button
+  talkBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (dizzy) return;
     reading ? stop() : start();
   });
+
+  /* ---------- play: tap many times or shake = dizzy fall, gentle rub = giggle ---------- */
+  let dizzy = false, taps = [], down = null, rub = null, giggleAt = -1e9;
+  function say(text, pitch, rate) {
+    if (!synth) return;
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-IN';
+    u.pitch = pitch; u.rate = rate;
+    synth.speak(u);
+  }
+  function getDizzy() {
+    if (dizzy) return;
+    dizzy = true;
+    if (reading) { reading = false; if (curU) curU._done = true; setState(false); }
+    if (synth) synth.cancel();
+    bot.classList.remove('happy', 'giggle');
+    bot.classList.add('dizzy');
+    peek.classList.remove('boing', 'fall'); void peek.offsetWidth; peek.classList.add('fall');
+    say('Ayyo!', 1.7, 0.95);
+    chirp(SND.ayyo, .12);
+    setTimeout(() => chirp(SND.thump, .25), 1650);
+    setTimeout(() => {
+      peek.classList.remove('fall');
+      bot.classList.remove('dizzy');
+      dizzy = false;
+      chirp(SND.hello, .08);
+    }, 3700);
+  }
+  function giggle() {
+    const now = performance.now();
+    if (dizzy || now - giggleAt < 1900) return;
+    giggleAt = now;
+    bot.classList.add('giggle', 'happy');
+    chirp(SND.giggle, .08, 1.7);
+    if (!reading) say('Hee hee hee!', 2, 1.25);
+    setTimeout(() => bot.classList.remove('giggle', 'happy'), 1700);
+  }
+  function tap() {
+    const now = performance.now();
+    taps = taps.filter(t => now - t < 1600);
+    taps.push(now);
+    if (taps.length >= 5) { taps = []; getDizzy(); return; }
+    peek.classList.remove('boing'); void peek.offsetWidth; peek.classList.add('boing');
+    bot.classList.add('happy'); setTimeout(() => { if (!bot.classList.contains('giggle')) bot.classList.remove('happy'); }, 700);
+    chirp(SND.tap, .06);
+  }
+  peek.addEventListener('pointerdown', e => {
+    askMotion();
+    if (e.target.closest('.rb-talk')) return;
+    down = {x: e.clientX, y: e.clientY, t: performance.now(), far: false};
+  });
+  peek.addEventListener('pointerup', e => {
+    if (!down || e.target.closest('.rb-talk')) { down = null; return; }
+    if (!down.far && performance.now() - down.t < 450 && !dizzy) tap();
+    down = null;
+  });
+  // Rubbing: the finger (or mouse) goes back and forth over the robot
+  peek.addEventListener('pointermove', e => {
+    if (dizzy) return;
+    const now = performance.now();
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) down.far = true;
+    if (!rub || now - rub.last > 450) rub = {x: e.clientX, y: e.clientY, dx: 0, dy: 0, flips: 0, t0: now, last: now};
+    const mx = e.clientX - rub.x, my = e.clientY - rub.y;
+    if (Math.abs(mx) >= 6) { const d = Math.sign(mx); if (rub.dx && d !== rub.dx) rub.flips++; rub.dx = d; rub.x = e.clientX; }
+    if (Math.abs(my) >= 6) { const d = Math.sign(my); if (rub.dy && d !== rub.dy) rub.flips++; rub.dy = d; rub.y = e.clientY; }
+    rub.last = now;
+    if (rub.flips >= 4 && now - rub.t0 < 2500) { rub = null; giggle(); }
+  });
+
+  // Shaking the phone
+  let motionOn = false, lastAcc = null, shakes = [], lastShake = 0;
+  function listenShake() {
+    if (motionOn) return;
+    motionOn = true;
+    addEventListener('devicemotion', e => {
+      const a = e.accelerationIncludingGravity;
+      if (!a || a.x == null) return;
+      if (lastAcc) {
+        const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
+        const now = performance.now();
+        if (d > 28 && now - lastShake > 120) {
+          lastShake = now;
+          shakes = shakes.filter(t => now - t < 1200);
+          shakes.push(now);
+          if (shakes.length >= 4) { shakes = []; getDizzy(); }
+        }
+      }
+      lastAcc = {x: a.x, y: a.y, z: a.z};
+    });
+  }
+  // iPhone asks permission for motion on the first tap; other phones just work
+  const DM = window.DeviceMotionEvent;
+  const needsAsk = DM && typeof DM.requestPermission === 'function';
+  if (DM && !needsAsk) listenShake();
+  let asked = false;
+  function askMotion() {
+    if (!needsAsk || asked) return;
+    asked = true;
+    DM.requestPermission().then(s => { if (s === 'granted') listenShake(); }).catch(() => {});
+  }
+  talkBtn.addEventListener('pointerdown', askMotion);
+
   addEventListener('keydown', e => { if (e.key === 'Escape' && reading) stop(); });
   addEventListener('pagehide', () => { if (synth) synth.cancel(); });
 
@@ -239,7 +345,10 @@
   })();
 
   function tick(now) {
-    if (reading && lit) {
+    if (dizzy) {
+      tgt.x = Math.cos(now / 110) * 0.9;
+      tgt.y = Math.sin(now / 110) * 0.7;
+    } else if (reading && lit) {
       const r = lit.getBoundingClientRect();
       aim(r.left + r.width / 2, r.top + r.height / 2, false);
     } else if (now - lastInput > 3000 && now > wanderAt) {

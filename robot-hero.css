@@ -5,7 +5,7 @@
 .rb-wrap{position:fixed;inset:0;z-index:990;pointer-events:none;overflow:hidden}
 .rb-mover{position:absolute;left:0;top:0;width:clamp(100px,10vw,150px);visibility:hidden;will-change:transform;transition:transform var(--rb-dur,0s) ease-in-out}
 .rb-mover.ready{visibility:visible}
-.rb-peek{position:relative;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.rb-peek{position:relative;cursor:pointer;touch-action:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .rb-peek svg.rb-bot{display:block;width:100%;height:auto;overflow:visible}
 
 /* read-aloud button */
@@ -59,3 +59,19 @@
   .rb-bot .tip,.rb-peek.boing,.rb-bot.talking .mouth,.rb-talk .w,
   .rb-bot.walking .leg,.rb-bot.walking .arm,.rb-bot.walking .upper{animation:none}
 }
+
+/* play: dizzy fall (many taps or a phone shake) and giggle (gentle rub) */
+.rb-bot .eyes-dizzy,.rb-bot .stars{opacity:0;transition:opacity .2s}
+.rb-bot.dizzy .eyes-open,.rb-bot.dizzy .eyes-happy{opacity:0}
+.rb-bot.dizzy .eyes-dizzy,.rb-bot.dizzy .stars{opacity:1}
+.rb-bot .eyes-dizzy .sp{transform-box:fill-box;transform-origin:center}
+.rb-bot.dizzy .eyes-dizzy .sp{animation:rb-spin .7s linear infinite}
+.rb-bot .stars{transform-box:view-box;transform-origin:120px 14px}
+.rb-bot.dizzy .stars{animation:rb-spin 1.3s linear infinite}
+@keyframes rb-spin{to{transform:rotate(360deg)}}
+.rb-peek.fall{transform-origin:50% 92%;animation:rb-fall 3.6s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes rb-fall{0%{transform:none}8%{transform:rotate(-10deg)}16%{transform:rotate(9deg)}24%{transform:rotate(-7deg)}34%{transform:rotate(6deg)}46%{transform:rotate(88deg)}50%{transform:rotate(80deg)}54%{transform:rotate(88deg)}84%{transform:rotate(88deg)}100%{transform:none}}
+.rb-bot.giggle .upper{transform-origin:120px 240px;animation:rb-giggle .14s ease-in-out infinite alternate}
+@keyframes rb-giggle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.rb-bot.giggle .cheek{opacity:.95}
+@media (prefers-reduced-motion:reduce){.rb-bot.dizzy .sp,.rb-bot.dizzy .stars,.rb-bot.giggle .upper{animation:none}.rb-peek.fall{animation-duration:.01s}}
