@@ -3568,20 +3568,26 @@ html[data-theme="dark"] .partner-products-grid::-webkit-scrollbar-track {
     }
     
     .has-climate-bar .hero {
-        padding-top: 185px;
+        padding-top: 205px;
     }
     
     .has-climate-bar .partners-hero {
-        padding-top: 170px;
+        padding-top: 185px;
     }
 
     .hero-badge {
-        margin-top: 20px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        margin-top: 25px;
         margin-bottom: 22px;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         padding: 8px 18px;
-        max-width: 92%;
-        line-height: 1.4;
+        max-width: 90%;
+        line-height: 1.45;
+        text-align: center;
+        border-radius: 25px;
     }
     
     .hero-content h1 {
@@ -3895,20 +3901,26 @@ html[data-theme="dark"] .partner-products-grid::-webkit-scrollbar-track {
 
 @media (max-width: 480px) {
     .has-climate-bar .hero {
-        padding-top: 195px;
+        padding-top: 220px;
     }
     
     .has-climate-bar .partners-hero {
-        padding-top: 175px;
+        padding-top: 200px;
     }
 
     .hero-badge {
-        margin-top: 22px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        margin-top: 28px;
         margin-bottom: 20px;
-        font-size: 0.8rem;
-        padding: 7px 16px;
-        max-width: 95%;
-        line-height: 1.4;
+        font-size: 0.76rem;
+        padding: 7px 15px;
+        max-width: 92%;
+        line-height: 1.45;
+        text-align: center;
+        border-radius: 22px;
     }
 
     #climate-weather {
