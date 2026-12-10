@@ -1,0 +1,58 @@
+<div class="rb-wrap" aria-hidden="false">
+        <div class="rb-mover" id="rbMover">
+          <div class="rb-peek" id="rbPeek">
+            <button class="rb-talk" id="rbTalk" type="button" aria-pressed="false" aria-label="Read this page aloud" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Listen</span>
+            </button>
+            <svg class="rb-bot" id="rbBot" viewBox="0 0 240 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="rbShell" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" style="stop-color:var(--rb-shell-a)"/><stop offset="1" style="stop-color:var(--rb-shell-b)"/></linearGradient>
+                <linearGradient id="rbVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2452"/><stop offset="1" stop-color="#110e26"/></linearGradient>
+                <linearGradient id="rbEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2ff"/><stop offset="1" stop-color="#9d92e0"/></linearGradient>
+                <filter id="rbGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="rbShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e1846" flood-opacity=".18"/></filter>
+              </defs>
+              <!-- legs -->
+              <g class="leg legL"><rect x="88" y="222" width="22" height="52" rx="11" fill="#c9c4e3"/><ellipse cx="96" cy="278" rx="22" ry="11" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+              <g class="leg legR"><rect x="130" y="222" width="22" height="52" rx="11" fill="#c9c4e3"/><ellipse cx="144" cy="278" rx="22" ry="11" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+              <g class="upper">
+                <!-- arms -->
+                <g class="arm armL"><rect x="43" y="180" width="18" height="52" rx="9" fill="#c9c4e3"/><circle cx="52" cy="236" r="12" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+                <g class="arm armR"><rect x="179" y="180" width="18" height="52" rx="9" fill="#c9c4e3"/><circle cx="188" cy="236" r="12" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+                <!-- body -->
+                <rect x="58" y="166" width="124" height="74" rx="34" fill="url(#rbShell)" filter="url(#rbShadow)"/>
+                <circle cx="120" cy="196" r="6" style="fill:var(--rb-red)" filter="url(#rbGlow)"/>
+                <rect x="102" y="152" width="36" height="20" rx="8" fill="#c9c4e3"/>
+                <!-- head -->
+                <g id="rbHead">
+                  <line x1="120" y1="44" x2="120" y2="20" stroke="#c9c4e3" stroke-width="5" stroke-linecap="round"/>
+                  <circle class="tip" cx="120" cy="16" r="8" style="fill:var(--rb-eye)" filter="url(#rbGlow)"/>
+                  <rect x="16" y="86" width="28" height="58" rx="14" fill="url(#rbEar)"/>
+                  <rect x="196" y="86" width="28" height="58" rx="14" fill="url(#rbEar)"/>
+                  <rect x="32" y="38" width="176" height="132" rx="64" fill="url(#rbShell)" filter="url(#rbShadow)"/>
+                  <ellipse cx="88" cy="58" rx="30" ry="9" fill="#fff" opacity=".85" transform="rotate(-14 88 58)"/>
+                  <ellipse class="cheek" cx="52" cy="150" rx="11" ry="6" fill="#ff8fb1"/>
+                  <ellipse class="cheek" cx="188" cy="150" rx="11" ry="6" fill="#ff8fb1"/>
+                  <g id="rbVisorG">
+                    <rect x="52" y="68" width="136" height="82" rx="41" fill="url(#rbVisor)"/>
+                    <path d="M70 84 q50 -18 100 0" stroke="#fff" stroke-opacity=".12" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <g id="rbEyes" filter="url(#rbGlow)">
+                      <g class="eyes-open"><g class="lids">
+                        <rect x="82" y="92" width="24" height="34" rx="12" style="fill:var(--rb-eye)"/>
+                        <rect x="134" y="92" width="24" height="34" rx="12" style="fill:var(--rb-eye)"/>
+                        <ellipse cx="99" cy="101" rx="4" ry="5" style="fill:var(--rb-eye-hi)"/>
+                        <ellipse cx="151" cy="101" rx="4" ry="5" style="fill:var(--rb-eye-hi)"/>
+                      </g></g>
+                      <g class="eyes-happy" fill="none" style="stroke:var(--rb-eye)" stroke-width="7" stroke-linecap="round">
+                        <path d="M82 114 q12 -16 24 0"/><path d="M134 114 q12 -16 24 0"/>
+                      </g>
+                      <path class="mouth" d="M110 136 q10 7 20 0" fill="none" style="stroke:var(--rb-eye)" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>

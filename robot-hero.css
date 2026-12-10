@@ -1,0 +1,61 @@
+/* Greaton teacher robot: sticky, follows the pointer, walks to and points at what it reads */
+.hero.has-robot{position:relative}
+.hero.has-robot::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:linear-gradient(90deg,#e50914 0 25%,#ff8a3d 25% 50%,#22b8e6 50% 75%,#2bb673 75%)}
+
+.rb-wrap{position:fixed;inset:0;z-index:990;pointer-events:none;overflow:hidden}
+.rb-mover{position:absolute;left:0;top:0;width:clamp(100px,10vw,150px);visibility:hidden;will-change:transform;transition:transform var(--rb-dur,0s) ease-in-out}
+.rb-mover.ready{visibility:visible}
+.rb-peek{position:relative;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.rb-peek svg.rb-bot{display:block;width:100%;height:auto;overflow:visible}
+
+/* read-aloud button */
+.rb-talk{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#e50914;font:600 13px/1 'Poppins',sans-serif;white-space:nowrap;box-shadow:0 8px 22px rgba(15,23,42,.22);cursor:pointer;pointer-events:auto}
+.rb-talk[hidden]{display:none}
+.rb-talk svg{width:18px;height:18px}
+.rb-talk:focus-visible{outline:3px solid #8b7bff;outline-offset:3px}
+.rb-talk[aria-pressed="true"]{background:#e50914;color:#fff}
+.rb-talk[aria-pressed="true"] .w{animation:rb-wave 1s ease-in-out infinite}
+@keyframes rb-wave{50%{opacity:.25}}
+
+/* when standing under a paragraph, keep the button beside the robot so it doesn't cover the text */
+.rb-mover[data-spot=below] .rb-talk{left:calc(100% + 4px);bottom:auto;top:28%;transform:none}
+
+/* robot parts */
+.rb-bot{--rb-red:#e50914;--rb-eye:#8b7bff;--rb-eye-hi:#d6ceff;--rb-shell-a:#fff;--rb-shell-b:#dcd9ec}
+.rb-bot .eyes-open,.rb-bot .eyes-happy{transition:opacity .18s}
+.rb-bot .eyes-happy{opacity:0}
+.rb-bot.happy .eyes-open{opacity:0}.rb-bot.happy .eyes-happy{opacity:1}
+.rb-bot .lids{transform-box:fill-box;transform-origin:center;transition:transform .09s ease-in}
+.rb-bot.blink .lids{transform:scaleY(.08)}
+.rb-bot .cheek{opacity:0;transition:opacity .25s}.rb-bot.happy .cheek{opacity:.75}
+.rb-bot .tip{animation:rb-pulse 2.4s ease-in-out infinite}
+@keyframes rb-pulse{50%{opacity:.55}}
+.rb-bot .mouth{transform-box:fill-box;transform-origin:center top}
+.rb-bot.talking .mouth{animation:rb-talk .28s ease-in-out infinite alternate}
+@keyframes rb-talk{to{transform:scaleY(2.6)}}
+
+/* walking */
+.rb-bot .leg,.rb-bot .arm,.rb-bot .upper{transform-box:view-box}
+.rb-bot .legL{transform-origin:99px 226px}.rb-bot .legR{transform-origin:141px 226px}
+.rb-bot .armL{transform-origin:52px 188px}.rb-bot .armR{transform-origin:188px 188px}
+.rb-bot .arm{transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.rb-bot.walking .legL{animation:rb-step .4s ease-in-out infinite alternate}
+.rb-bot.walking .legR{animation:rb-step .4s ease-in-out infinite alternate-reverse}
+.rb-bot.walking .armL{animation:rb-swing .4s ease-in-out infinite alternate-reverse}
+.rb-bot.walking .armR{animation:rb-swing .4s ease-in-out infinite alternate}
+.rb-bot.walking .upper{animation:rb-bob .2s ease-in-out infinite alternate}
+@keyframes rb-step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes rb-swing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes rb-bob{to{transform:translateY(-5px)}}
+
+.rb-peek.boing{animation:rb-boing .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rb-boing{30%{transform:translateY(-14px)}60%{transform:translateY(2px)}}
+
+/* the paragraph being read */
+.rb-reading{outline:3px solid rgba(139,123,255,.65);outline-offset:4px;border-radius:6px;background:rgba(139,123,255,.12);transition:background .2s}
+
+@media (max-width:768px){.rb-mover{width:clamp(84px,24vw,110px)}}
+@media (prefers-reduced-motion:reduce){
+  .rb-bot .tip,.rb-peek.boing,.rb-bot.talking .mouth,.rb-talk .w,
+  .rb-bot.walking .leg,.rb-bot.walking .arm,.rb-bot.walking .upper{animation:none}
+}

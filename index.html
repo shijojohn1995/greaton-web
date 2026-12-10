@@ -278,6 +278,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css?v=3.4" />
+    <link rel="stylesheet" href="robot-hero.css?v=6" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -354,7 +355,7 @@
             <div class="logo">
               <img
                 src="assets/logo.jpg"
-                alt="Greaton Food Products Logo"
+                alt="Greaton Foods logo"
                 id="site-logo"
               />
             </div>
@@ -388,20 +389,17 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <section id="home" class="hero has-robot">
       <div class="hero-overlay"></div>
       <div class="container hero-content">
         <div class="hero-badge animate-hidden">
-          <i class="fas fa-sparkles"></i> Greaton Foods • Pure Hydration •
-          Wayanad
+          <i class="fas fa-sparkles"></i> Greaton Foods • Water &amp; Beverage Distributor • Wayanad
         </div>
         <h1 class="animate-hidden">
-          Pure. Refreshing. <span class="highlight-gradient">Greaton.</span>
+          Wayanad's Trusted <span class="highlight-gradient">Beverage Dealer.</span>
         </h1>
         <p class="animate-hidden">
-          Welcome to <strong>Greaton Foods</strong> (Greaton Food Products) –
-          your trusted partner for certified Packaged Drinking Water, energizing
-          sparkling drinks, and wholesome fresh juices crafted for vitality.
+          <strong>Greaton Foods</strong> (Greatonnew Private Limited) is one of the leading beverage dealers in Wayanad. We supply packaged drinking water, soft drinks and juices to resorts, stores, wholesale shops, supermarkets and catering services, anywhere in Wayanad.
         </p>
 
         <div class="hero-buttons animate-hidden">
@@ -453,13 +451,71 @@
         <!-- Floating Hero Pills -->
         <div class="hero-pills animate-hidden">
           <div class="hero-pill-item">
-            <i class="fas fa-shield-halved"></i> 100% ISI &amp; FSSAI Standard
+            <i class="fas fa-shield-halved"></i> ISI &amp; FSSAI Certified Products
           </div>
           <div class="hero-pill-item">
-            <i class="fas fa-filter"></i> 7-Step Advanced Filtration
+            <i class="fas fa-store"></i> Resorts, Shops &amp; Caterers
           </div>
           <div class="hero-pill-item">
-            <i class="fas fa-truck-fast"></i> Direct Wayanad Distribution
+            <i class="fas fa-truck-fast"></i> Delivery Anywhere in Wayanad
+          </div>
+        </div>
+      </div>
+    <div class="rb-wrap" aria-hidden="false">
+        <div class="rb-mover" id="rbMover">
+          <div class="rb-peek" id="rbPeek">
+            <button class="rb-talk" id="rbTalk" type="button" aria-pressed="false" aria-label="Read this page aloud" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Listen</span>
+            </button>
+            <svg class="rb-bot" id="rbBot" viewBox="0 0 240 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="rbShell" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" style="stop-color:var(--rb-shell-a)"/><stop offset="1" style="stop-color:var(--rb-shell-b)"/></linearGradient>
+                <linearGradient id="rbVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2452"/><stop offset="1" stop-color="#110e26"/></linearGradient>
+                <linearGradient id="rbEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2ff"/><stop offset="1" stop-color="#9d92e0"/></linearGradient>
+                <filter id="rbGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="rbShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e1846" flood-opacity=".18"/></filter>
+              </defs>
+              <!-- legs -->
+              <g class="leg legL"><rect x="88" y="222" width="22" height="52" rx="11" fill="#c9c4e3"/><ellipse cx="96" cy="278" rx="22" ry="11" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+              <g class="leg legR"><rect x="130" y="222" width="22" height="52" rx="11" fill="#c9c4e3"/><ellipse cx="144" cy="278" rx="22" ry="11" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+              <g class="upper">
+                <!-- arms -->
+                <g class="arm armL"><rect x="43" y="180" width="18" height="52" rx="9" fill="#c9c4e3"/><circle cx="52" cy="236" r="12" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+                <g class="arm armR"><rect x="179" y="180" width="18" height="52" rx="9" fill="#c9c4e3"/><circle cx="188" cy="236" r="12" fill="url(#rbShell)" stroke="#c9c4e3" stroke-width="2"/></g>
+                <!-- body -->
+                <rect x="58" y="166" width="124" height="74" rx="34" fill="url(#rbShell)" filter="url(#rbShadow)"/>
+                <circle cx="120" cy="196" r="6" style="fill:var(--rb-red)" filter="url(#rbGlow)"/>
+                <rect x="102" y="152" width="36" height="20" rx="8" fill="#c9c4e3"/>
+                <!-- head -->
+                <g id="rbHead">
+                  <line x1="120" y1="44" x2="120" y2="20" stroke="#c9c4e3" stroke-width="5" stroke-linecap="round"/>
+                  <circle class="tip" cx="120" cy="16" r="8" style="fill:var(--rb-eye)" filter="url(#rbGlow)"/>
+                  <rect x="16" y="86" width="28" height="58" rx="14" fill="url(#rbEar)"/>
+                  <rect x="196" y="86" width="28" height="58" rx="14" fill="url(#rbEar)"/>
+                  <rect x="32" y="38" width="176" height="132" rx="64" fill="url(#rbShell)" filter="url(#rbShadow)"/>
+                  <ellipse cx="88" cy="58" rx="30" ry="9" fill="#fff" opacity=".85" transform="rotate(-14 88 58)"/>
+                  <ellipse class="cheek" cx="52" cy="150" rx="11" ry="6" fill="#ff8fb1"/>
+                  <ellipse class="cheek" cx="188" cy="150" rx="11" ry="6" fill="#ff8fb1"/>
+                  <g id="rbVisorG">
+                    <rect x="52" y="68" width="136" height="82" rx="41" fill="url(#rbVisor)"/>
+                    <path d="M70 84 q50 -18 100 0" stroke="#fff" stroke-opacity=".12" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <g id="rbEyes" filter="url(#rbGlow)">
+                      <g class="eyes-open"><g class="lids">
+                        <rect x="82" y="92" width="24" height="34" rx="12" style="fill:var(--rb-eye)"/>
+                        <rect x="134" y="92" width="24" height="34" rx="12" style="fill:var(--rb-eye)"/>
+                        <ellipse cx="99" cy="101" rx="4" ry="5" style="fill:var(--rb-eye-hi)"/>
+                        <ellipse cx="151" cy="101" rx="4" ry="5" style="fill:var(--rb-eye-hi)"/>
+                      </g></g>
+                      <g class="eyes-happy" fill="none" style="stroke:var(--rb-eye)" stroke-width="7" stroke-linecap="round">
+                        <path d="M82 114 q12 -16 24 0"/><path d="M134 114 q12 -16 24 0"/>
+                      </g>
+                      <path class="mouth" d="M110 136 q10 7 20 0" fill="none" style="stroke:var(--rb-eye)" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
           </div>
         </div>
       </div>
@@ -475,17 +531,17 @@
             <div class="stat-label">Purity Guaranteed</div>
           </div>
           <div class="stat-item">
-            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
-            <div class="stat-number" data-target="7" data-suffix=" Stages">
+            <div class="stat-icon"><i class="fas fa-store"></i></div>
+            <div class="stat-number" data-target="5" data-suffix=" Types">
               0
             </div>
-            <div class="stat-label">Purification Process</div>
+            <div class="stat-label">Businesses We Supply</div>
           </div>
           <div class="stat-item">
             <div class="stat-icon"><i class="fas fa-droplet"></i></div>
             <div
               class="stat-number"
-              data-target="15000"
+              data-target="200"
               data-prefix="+"
               data-suffix=" L"
             >
@@ -506,11 +562,10 @@
     <section id="about" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Our Legacy &amp; Commitment</span>
-          <h2>About Greaton Foods &amp; Food Products</h2>
+          <span class="section-tag">Who We Are</span>
+          <h2>About Greaton Foods</h2>
           <p>
-            Committed to delivering uncompromising purity and revitalizing
-            refreshment to homes, cafes, and retailers across Kerala.
+            A packaged drinking water, soft drinks and juice distribution company serving businesses across Wayanad.
           </p>
           <div class="divider"></div>
         </div>
@@ -518,16 +573,10 @@
         <div class="about-content">
           <div class="about-text">
             <p>
-              Welcome to <strong>Greaton Foods</strong> (Greaton Food Products).
-              Established on <strong>01/07/2025</strong> in Kaniyambetta,
-              Wayanad, we have rapidly emerged as a symbol of pristine quality
-              and trusted distribution in the beverage sector.
+              <strong>Greaton Foods</strong> started in <strong>2024</strong> in Kaniyambetta, Wayanad, as a packaged drinking water and soft drinks distributor. Today we are incorporated as <strong>Greatonnew Private Limited</strong> and are one of the leading beverage dealers in Wayanad.
             </p>
             <p>
-              From naturally balanced drinking water to invigorating carbonated
-              beverages and vitamin-packed fruit juices, every bottle that
-              carries our name adheres to stringent food safety and hygienic
-              bottling standards.
+              We supply resorts, retail stores, wholesale shops, supermarkets and catering services with packaged drinking water, soft drinks and juices, and we deliver anywhere in Wayanad. Our Drizzle Valley water is bottled by our certified production partner under ISI and FSSAI standards.
             </p>
 
             <div class="mission-vision-grid">
@@ -537,9 +586,7 @@
                 </div>
                 <h3>Our Mission</h3>
                 <p>
-                  To provide pure, safe, and revitalizing beverages that promote
-                  good health, energize communities, and set higher standards
-                  for hydration in Kerala.
+                  To supply pure, safe drinking water and refreshing beverages to every business in Wayanad, on time and at fair prices.
                 </p>
               </div>
               <div class="mv-card">
@@ -548,22 +595,20 @@
                 </div>
                 <h3>Our Vision</h3>
                 <p>
-                  To be the most admired household beverage brand in South
-                  India, celebrated for continuous innovation, eco-conscious
-                  distribution, and unyielding purity.
+                  To be the most trusted beverage distributor in Wayanad, known for reliable supply and genuine products.
                 </p>
               </div>
             </div>
 
             <ul class="features-list">
               <li>
-                <i class="fas fa-circle-check"></i> Certified Packaging Quality
+                <i class="fas fa-circle-check"></i> Certified, Genuine Products
               </li>
               <li>
-                <i class="fas fa-circle-check"></i> Rapid Wayanad Logistics
+                <i class="fas fa-circle-check"></i> Delivery Anywhere in Wayanad
               </li>
               <li>
-                <i class="fas fa-circle-check"></i> Trusted Retailer Network
+                <i class="fas fa-circle-check"></i> Resorts, Shops &amp; Caterers Served
               </li>
               <li>
                 <i class="fas fa-circle-check"></i> Eco-Friendly PET Bottles
@@ -581,8 +626,7 @@
           <span class="section-tag">The Greaton Difference</span>
           <h2>Why Choose Greaton?</h2>
           <p>
-            We blend modern filtration technology with responsible sourcing to
-            ensure superior refreshment in every sip.
+            Reliable supply, genuine products and fast delivery for businesses across Wayanad.
           </p>
           <div class="divider"></div>
         </div>
@@ -590,12 +634,12 @@
         <div class="features-grid">
           <div class="feature-box">
             <div class="feature-icon">
-              <i class="fas fa-filter-circle-dollar"></i>
+              <i class="fas fa-truck-fast"></i>
             </div>
-            <h3>7-Step Purification</h3>
+            <h3>Delivery Anywhere in Wayanad</h3>
             <p>
-              Rigorous multi-barrier treatment including micron filtration,
-              reverse osmosis, UV sterilization, and ozonation.
+              From Kalpetta to Mananthavady and Sulthan Bathery, we deliver to
+              every part of Wayanad.
             </p>
           </div>
           <div class="feature-box">
@@ -610,16 +654,15 @@
             <div class="feature-icon"><i class="fas fa-award"></i></div>
             <h3>Certified Quality</h3>
             <p>
-              Strictly compliant with Bureau of Indian Standards (ISI) and FSSAI
-              regulations for certified consumer peace of mind.
+              We supply only ISI and FSSAI certified products. Our water is purified in 7 stages (RO + UV + ozone) by our production partner.
             </p>
           </div>
           <div class="feature-box">
-            <div class="feature-icon"><i class="fas fa-mountain-sun"></i></div>
-            <h3>Wayanad Spring Purity</h3>
+            <div class="feature-icon"><i class="fas fa-boxes-stacked"></i></div>
+            <h3>Bulk &amp; Wholesale Supply</h3>
             <p>
-              Sourced and processed in the pristine highland climate of Wayanad,
-              ensuring unmatched mineral freshness.
+              Regular stock and bulk orders for resorts, supermarkets,
+              wholesale shops, stores and catering services.
             </p>
           </div>
         </div>
@@ -633,8 +676,7 @@
           <span class="section-tag">Product Portfolio</span>
           <h2>Refreshing Beverage Range</h2>
           <p>
-            Explore our carefully crafted selection of pure mineral water,
-            effervescent sodas, and nutrient-rich juices.
+            The packaged drinking water, soft drinks and juices we supply across Wayanad.
           </p>
           <div class="divider"></div>
         </div>
@@ -700,12 +742,10 @@
               </div>
             </div>
             <div class="product-card-body">
-              <span class="product-subtitle">Greaton Sparkle Series</span>
+              <span class="product-subtitle">Popular Soft Drinks</span>
               <h3>Soft Drinks &amp; Soda</h3>
               <p>
-                A variety of fizzy and refreshing soft drinks to lift your
-                spirits, quench afternoon thirst, and add joyful sparkle to
-                celebrations.
+                A wide range of fizzy, refreshing soft drinks and sodas for shops, resorts, events and catering.
               </p>
 
               <div class="product-pill-tags">
@@ -747,8 +787,8 @@
               </div>
             </div>
             <div class="product-card-body">
-              <span class="product-subtitle">Greaton Orchard Harvest</span>
-              <h3>Fresh Fruit Juices</h3>
+              <span class="product-subtitle">Refreshing &amp; Natural</span>
+              <h3>Fruit Juices</h3>
               <p>
                 Natural and healthy fruit juices, packed with authentic orchard
                 taste, vital vitamins, and the wholesome goodness of real fruit.
@@ -790,8 +830,7 @@
           <span class="section-tag">Visual Experience</span>
           <h2>Moments of Freshness</h2>
           <p>
-            Glimpses into our pristine purity, vibrant beverage craft, and
-            advanced bottling technology.
+            A look at the drinks we supply and where our water is bottled.
           </p>
           <div class="divider"></div>
         </div>
@@ -836,12 +875,12 @@
           <div class="gallery-item">
             <img
               src="assets/gallery-factory-new.jpg"
-              alt="Automated Modern Bottling Facility"
+              alt="Our production partner's bottling plant"
               loading="lazy"
             />
             <div class="overlay">
-              <span class="gallery-tag">Quality Facility</span>
-              <p>Modern Automated Plant</p>
+              <span class="gallery-tag">Production Partner</span>
+              <p>Certified Bottling Plant</p>
             </div>
           </div>
         </div>
@@ -855,8 +894,7 @@
           <span class="section-tag">Customer Trust</span>
           <h2>What People Say</h2>
           <p>
-            Hear from local retail store owners, families, and partners who
-            trust Greaton daily.
+            Hear from the shops, resorts and caterers who trust Greaton.
           </p>
           <div class="divider"></div>
         </div>
@@ -952,9 +990,9 @@
             <div class="info-item">
               <i class="fas fa-location-dot"></i>
               <div class="details">
-                <h4>Facility &amp; Office</h4>
+                <h4>Our Office</h4>
                 <p>
-                  Greaton Food Products<br />
+                  Greatonnew Private Limited<br />
                   Building No.: 3/393A<br />
                   Near Govt. Veterinary Dispensary, Kaniyambetta<br />
                   Wayanad, Kerala - 673122
@@ -1042,9 +1080,7 @@
           <div class="footer-col about">
             <h3>Greaton</h3>
             <p>
-              Delivering pure drinking water, refreshing sparkling sodas, and
-              wholesome natural fruit juices across Wayanad with uncompromising
-              quality.
+              Packaged drinking water, soft drinks and juice distributor serving resorts, stores, wholesale shops, supermarkets and caterers anywhere in Wayanad.
             </p>
           </div>
 
@@ -1095,8 +1131,7 @@
 
         <div class="footer-bottom">
           <p>
-            &copy; 2025–2026 Greaton Food Products. All Rights Reserved. Crafted
-            with Purity.
+            &copy; 2024–2026 Greatonnew Private Limited. All Rights Reserved.
           </p>
         </div>
       </div>
@@ -1211,8 +1246,7 @@
         <div class="message received">
           <div class="message-content">
             <p>
-              Hello! Welcome to Greaton Food Products. How can we help with
-              water, soda, or juice orders today?
+              Hello! Welcome to Greaton Foods. How can we help with water, soft drink or juice orders today?
             </p>
           </div>
           <span class="timestamp">Just now</span>
@@ -1271,16 +1305,15 @@
         <div class="vc-card">
           <div class="vc-card-header">
             <span class="vc-badge">OFFICIAL DIGITAL VISITING CARD</span>
-            <h2>GREATON FOOD PRODUCTS</h2>
+            <h2>GREATON FOODS</h2>
             <p>
-              Pure Packaged Drinking Water • Sparkling Sodas • Fresh Fruit
-              Juices
+              Packaged Drinking Water • Soft Drinks • Juices • Distributor
             </p>
           </div>
           <div class="vc-card-body">
             <div class="vc-info-block">
-              <span class="vc-label">Manufacturing Facility & Office</span>
-              <h4>Greaton Food Products</h4>
+              <span class="vc-label">Office</span>
+              <h4>Greatonnew Private Limited</h4>
               <p>
                 Building No. 3/393A, Near Govt. Veterinary Dispensary,
                 Kaniyambetta, Wayanad, Kerala – 673122
@@ -1348,5 +1381,6 @@
 
     <!-- Scripts -->
     <script src="script.js?v=3.2"></script>
+    <script src="robot-hero.js?v=6"></script>
   </body>
 </html>
