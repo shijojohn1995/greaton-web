@@ -26,6 +26,10 @@ jobs:
           server-dir: ./
           # Allow connection to shared hosting servers with self-signed/shared SSL certs
           security: loose
+          # Give slow shared hosts more time to answer (default is 30000 ms)
+          timeout: 120000
+          # Print every FTP command so the next failure shows exactly where it stops
+          log-level: verbose
           # Note: If your FTP account root is already set directly inside public_html/, change server-dir to: ./
           exclude: |
             **/.git*
