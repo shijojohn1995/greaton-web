@@ -235,6 +235,10 @@
 
   /* ---------- play: tap many times or shake = dizzy fall, gentle rub = giggle ---------- */
   let dizzy = false, taps = [], down = null, rub = null, giggleAt = -1e9;
+  const DIZZY = ['Whoa! My head is spinning!', 'Oh no, everything is going round and round!', 'Woooah... I feel so dizzy!', 'Too much shaking! I need a little rest.'];
+  const HAPPY = ['Aww, that feels so nice!', 'Yay! You made me so happy!', 'Thank you, friend! I love that!', 'That feels wonderful!'];
+  let lastPick = '';
+  const pick = list => { let s; do { s = list[Math.floor(Math.random() * list.length)]; } while (s === lastPick && list.length > 1); lastPick = s; return s; };
   function say(text, pitch, rate) {
     if (!synth) return;
     const u = new SpeechSynthesisUtterance(text);
@@ -250,7 +254,7 @@
     bot.classList.remove('happy', 'giggle');
     bot.classList.add('dizzy');
     peek.classList.remove('boing', 'fall'); void peek.offsetWidth; peek.classList.add('fall');
-    say('Ayyo!', 1.7, 0.95);
+    say(pick(DIZZY), 1.6, 0.9);
     chirp(SND.ayyo, .12);
     setTimeout(() => chirp(SND.thump, .25), 1650);
     setTimeout(() => {
@@ -266,7 +270,7 @@
     giggleAt = now;
     bot.classList.add('giggle', 'happy');
     chirp(SND.giggle, .08, 1.7);
-    if (!reading) say('Hee hee hee!', 2, 1.25);
+    if (!reading) say(pick(HAPPY), 1.6, 1.05);
     setTimeout(() => bot.classList.remove('giggle', 'happy'), 1700);
   }
   function tap() {
@@ -279,7 +283,6 @@
     chirp(SND.tap, .06);
   }
   peek.addEventListener('pointerdown', e => {
-    askMotion();
     if (e.target.closest('.rb-talk')) return;
     down = {x: e.clientX, y: e.clientY, t: performance.now(), far: false};
   });
@@ -307,32 +310,33 @@
     if (motionOn) return;
     motionOn = true;
     addEventListener('devicemotion', e => {
-      const a = e.accelerationIncludingGravity;
+      const a = (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x != null) ? e.accelerationIncludingGravity : e.acceleration;
       if (!a || a.x == null) return;
       if (lastAcc) {
         const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
         const now = performance.now();
-        if (d > 28 && now - lastShake > 120) {
+        if (d > 18 && now - lastShake > 100) {
           lastShake = now;
           shakes = shakes.filter(t => now - t < 1200);
           shakes.push(now);
-          if (shakes.length >= 4) { shakes = []; getDizzy(); }
+          if (shakes.length >= 3) { shakes = []; getDizzy(); }
         }
       }
       lastAcc = {x: a.x, y: a.y, z: a.z};
     });
   }
-  // iPhone asks permission for motion on the first tap; other phones just work
+  // Some browsers (iPhone, newer Chrome) ask permission for motion on the first tap
   const DM = window.DeviceMotionEvent;
   const needsAsk = DM && typeof DM.requestPermission === 'function';
-  if (DM && !needsAsk) listenShake();
+  if (DM) listenShake(); // listen right away; on iPhone/new Chrome events start once the tap grants permission
   let asked = false;
   function askMotion() {
     if (!needsAsk || asked) return;
     asked = true;
     DM.requestPermission().then(s => { if (s === 'granted') listenShake(); }).catch(() => {});
   }
-  talkBtn.addEventListener('pointerdown', askMotion);
+  peek.addEventListener('click', askMotion);
+  peek.addEventListener('touchend', askMotion);
 
   addEventListener('keydown', e => { if (e.key === 'Escape' && reading) stop(); });
   addEventListener('pagehide', () => { if (synth) synth.cancel(); });
