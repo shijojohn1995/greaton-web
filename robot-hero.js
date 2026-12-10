@@ -167,7 +167,7 @@
     talkBtn.querySelector('span').textContent = on ? 'Stop' : 'Listen';
     talkBtn.setAttribute('aria-label', on ? 'Stop reading' : 'Read this page aloud');
     bot.classList.toggle('talking', on);
-    if (!on) { mark(null); goHome(true); }
+    if (!on) { clearInterval(watch); mark(null); goHome(true); }
   }
   function pageChunks() {
     const sel = String(window.getSelection ? window.getSelection() : '').trim();
@@ -177,25 +177,49 @@
       .filter((el, i, all) => !all.some(o => o !== el && o.contains(el)));
     return els.map(el => ({el, text: el.innerText.replace(/\s+/g, ' ').trim()})).filter(c => c.text.length > 1);
   }
-  function stop() { if (synth) synth.cancel(); chirp(SND.bye); setState(false); }
+  // Speak one paragraph at a time. Phones often drop speech events, so we
+  // move the robot ourselves and use a watchdog to keep going if an event never fires.
+  let queue = [], qi = 0, curU = null, lastBusy = 0, watch = 0;
+  function speakNext() {
+    if (!reading) return;
+    if (qi >= queue.length) { setState(false); return; }
+    const c = queue[qi++];
+    if (c.el) mark(c.el);
+    if (qi > 1) chirp(SND.blip, .05);
+    const u = new SpeechSynthesisUtterance(c.text);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-IN';
+    u.rate = 1.05; u.pitch = 1.45;
+    const next = () => { if (u._done || curU !== u) return; u._done = true; speakNext(); };
+    u.onend = next;
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') next(); };
+    curU = u;
+    lastBusy = performance.now();
+    synth.speak(u);
+  }
+  function stop() {
+    reading = false;
+    clearInterval(watch);
+    if (curU) curU._done = true;
+    if (synth) synth.cancel();
+    chirp(SND.bye);
+    setState(false);
+  }
   function start() {
     const chunks = pageChunks();
     if (!chunks.length) return;
     synth.cancel();
+    if (synth.paused) synth.resume();
     chirp(SND.hello);
     setState(true);
-    setTimeout(() => {
-      if (!reading) return;
-      chunks.forEach((c, i) => {
-        const u = new SpeechSynthesisUtterance(c.text);
-        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-IN';
-        u.rate = 1.05; u.pitch = 1.45;
-        u.onstart = () => { if (reading) { if (c.el) mark(c.el); if (i) chirp(SND.blip, .05); } };
-        if (i === chunks.length - 1) u.onend = () => setState(false);
-        u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') setState(false); };
-        synth.speak(u);
-      });
-    }, 380);
+    queue = chunks; qi = 0;
+    speakNext(); // first word must start inside the tap (iPhone / Android rule)
+    clearInterval(watch);
+    watch = setInterval(() => {
+      if (!reading) { clearInterval(watch); return; }
+      const now = performance.now();
+      if (synth.speaking || synth.pending) lastBusy = now;
+      else if (now - lastBusy > 1500 && curU && !curU._done) { curU._done = true; speakNext(); }
+    }, 400);
   }
 
   peek.addEventListener('click', () => {
